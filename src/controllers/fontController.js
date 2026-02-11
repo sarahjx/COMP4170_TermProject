@@ -1,4 +1,5 @@
 const db = require('../../config/database');
+const googleFontsService = require('../services/google-fonts-service');
 
 const getAllFonts = async (req, res, next) => {
   try {
@@ -22,7 +23,17 @@ const getFontByFamily = async (req, res, next) => {
   }
 };
 
+const getFontsFromGoogle = async (req, res, next) => {
+  try {
+    const fonts = await googleFontsService.fetchFontList();
+    res.json({ success: true, data: fonts });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   getAllFonts,
   getFontByFamily,
+  getFontsFromGoogle,
 };
