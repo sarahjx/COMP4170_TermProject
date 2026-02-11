@@ -22,6 +22,10 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
+// API routes
+const apiRoutes = require('./src/routes');
+app.use('/api', apiRoutes);
+
 // Temporary home route
 app.get('/', (req, res) => {
   res.send('<h1>Font Generator - Coming Soon!</h1><p>Setup successful!</p>');
